@@ -1,0 +1,415 @@
+[
+  {
+    "multipart": false,
+    "fields": {
+      "model": "1311-seedance-2-5-480p",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "480p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "1311-seedance-2-5-720p",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch0101-sd-2.0-480p",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "480p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch0101-sd-2.0-720p",
+      "prompt": "蓝色湖面",
+      "duration": 6,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch0102-sd-2.0-1080p",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch0102-sd-2.0-720p",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch0107-sd-2.5-480p",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "480p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch0107-sd-2.5-720p",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch0108-sd-2.5-720p",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch0112-sd-2.0-480p-fast",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "480p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch0112-sd-2.0-720p-fast",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch0113-sd-2.0-480p-mini",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "480p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch0113-sd-2.0-720p-mini",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch1306-sd-2.0-480p",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "480p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch1306-sd-2.0-720p",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch1307-sd-2.5-720p",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch1308-sd-2.0-720p",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch1309-sd-2.0-480p",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "480p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "ch1309-sd-2.0-720p",
+      "prompt": "蓝色湖面",
+      "duration": 4,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "mode": "references"
+    },
+    "files": []
+  },
+  {
+    "multipart": true,
+    "fields": {
+      "model": "grok-imagine-video",
+      "prompt": "蓝色湖面",
+      "seconds": "4",
+      "aspect_ratio": "16:9",
+      "resolution": "480p"
+    },
+    "files": []
+  },
+  {
+    "multipart": true,
+    "fields": {
+      "model": "grok-imagine-video-1.5",
+      "prompt": "蓝色湖面",
+      "seconds": "4",
+      "aspect_ratio": "16:9",
+      "resolution": "480p"
+    },
+    "files": []
+  },
+  {
+    "multipart": true,
+    "fields": {
+      "model": "grok-imagine-video-1.5-6s",
+      "prompt": "蓝色湖面",
+      "seconds": "6",
+      "aspect_ratio": "16:9",
+      "resolution": "480p"
+    },
+    "files": []
+  },
+  {
+    "multipart": true,
+    "fields": {
+      "model": "grok-imagine-video-6s",
+      "prompt": "蓝色湖面",
+      "seconds": "6",
+      "aspect_ratio": "16:9",
+      "resolution": "480p"
+    },
+    "files": []
+  },
+  {
+    "multipart": true,
+    "fields": {
+      "model": "grok-video-3",
+      "prompt": "蓝色湖面",
+      "seconds": "6",
+      "size": "1280x720",
+      "resolution_name": "720p",
+      "aspect_ratio": "16:9"
+    },
+    "files": []
+  },
+  {
+    "multipart": true,
+    "fields": {
+      "model": "grok-video-3.5",
+      "prompt": "蓝色湖面",
+      "seconds": "4",
+      "size": "1280x720",
+      "resolution_name": "480p",
+      "aspect_ratio": "16:9"
+    },
+    "files": [
+      "input_reference"
+    ]
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "minimax H3",
+      "prompt": "蓝色湖面",
+      "seconds": "4",
+      "ratio": "16:9",
+      "resolution": "480p"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "minimax H3 768 Spica",
+      "prompt": "蓝色湖面",
+      "seconds": "15",
+      "ratio": "16:9",
+      "resolution": "768p",
+      "image_urls": [
+        "https://mock.invalid/test.png"
+      ]
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "minimax H3-self",
+      "prompt": "蓝色湖面",
+      "seconds": "4",
+      "ratio": "16:9",
+      "resolution": "480p"
+    },
+    "files": []
+  },
+  {
+    "multipart": true,
+    "fields": {
+      "model": "minimax-h3-1080P",
+      "prompt": "蓝色湖面",
+      "seconds": "4",
+      "size": "1280x720",
+      "resolution_name": "1080p",
+      "aspect_ratio": "16:9"
+    },
+    "files": []
+  },
+  {
+    "multipart": true,
+    "fields": {
+      "model": "minimax-h3-2K",
+      "prompt": "蓝色湖面",
+      "seconds": "4",
+      "size": "1280x720",
+      "resolution_name": "2k",
+      "aspect_ratio": "16:9"
+    },
+    "files": []
+  },
+  {
+    "multipart": true,
+    "fields": {
+      "model": "minimax-h3-4K",
+      "prompt": "蓝色湖面",
+      "seconds": "4",
+      "size": "1280x720",
+      "resolution_name": "4k",
+      "aspect_ratio": "16:9"
+    },
+    "files": []
+  },
+  {
+    "multipart": true,
+    "fields": {
+      "model": "minimax-h3-768P",
+      "prompt": "蓝色湖面",
+      "seconds": "4",
+      "size": "1280x720",
+      "resolution_name": "768p",
+      "aspect_ratio": "16:9"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "minimax-h3-chovy",
+      "prompt": "蓝色湖面",
+      "seconds": "15",
+      "ratio": "16:9",
+      "resolution": "480p"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "minimax-H3-super",
+      "prompt": "蓝色湖面",
+      "seconds": "15",
+      "ratio": "16:9",
+      "resolution": "480p"
+    },
+    "files": []
+  },
+  {
+    "multipart": false,
+    "fields": {
+      "model": "muse-video",
+      "prompt": "蓝色湖面",
+      "seconds": "4"
+    },
+    "files": []
+  }
+]
