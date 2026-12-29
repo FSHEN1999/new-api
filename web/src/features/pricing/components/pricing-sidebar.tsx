@@ -155,7 +155,7 @@ export const PricingSidebar = memo(function PricingSidebar(
     const vendors = new Map<string, number>()
     const tags = new Map<string, number>()
     const endpoints = new Map<string, number>()
-    const quotas = { token: 0, request: 0, task: 0 }
+    const quotas = { token: 0, request: 0, second: 0, task: 0 }
     for (const model of props.models) {
       if (model.vendor_name) {
         vendors.set(
@@ -223,6 +223,15 @@ export const PricingSidebar = memo(function PricingSidebar(
       label: quotaTypeLabels[QUOTA_TYPES.REQUEST],
       count: counts.quotas.request,
     },
+    ...(counts.quotas.second
+      ? [
+          {
+            value: QUOTA_TYPES.SECOND,
+            label: quotaTypeLabels[QUOTA_TYPES.SECOND],
+            count: counts.quotas.second,
+          },
+        ]
+      : []),
     {
       value: QUOTA_TYPES.TASK,
       label: quotaTypeLabels[QUOTA_TYPES.TASK],

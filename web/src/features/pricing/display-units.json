@@ -1,0 +1,14 @@
+{
+  "grok-video-3": "second",
+  "grok-video-3.5": "second",
+  "minimax-h3-768P": "second",
+  "minimax-h3-1080P": "second",
+  "minimax-h3-2K": "second",
+  "minimax-h3-4K": "second",
+  "doubao-seed-audio-1-5-261128": "audio_second",
+  "doubao-seed-audio-1-5-cankaosheng": "audio_second",
+  "suno-v4.5": "request",
+  "suno-v6": "request",
+  "minimax-music-2.5": "request",
+  "minimax-music-2.5+": "request"
+}

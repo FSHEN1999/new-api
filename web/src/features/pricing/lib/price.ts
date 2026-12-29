@@ -235,8 +235,8 @@ export function formatFixedPrice(
   )
 
   return formatBillingCurrencyFromUSD(priceInUSD, {
-    digitsLarge: 4,
-    digitsSmall: 4,
+    digitsLarge: model.displayUnit === 'second' ? 6 : 4,
+    digitsSmall: model.displayUnit === 'second' ? 6 : 4,
     abbreviate: false,
   })
 }
@@ -269,8 +269,8 @@ export function formatRequestPrice(
 
   return formatBillingCurrencyFromUSD(priceInUSD, {
     showSymbol: showCurrencySymbol,
-    digitsLarge: 4,
-    digitsSmall: 4,
+    digitsLarge: model.displayUnit === 'second' ? 6 : 4,
+    digitsSmall: model.displayUnit === 'second' ? 6 : 4,
     abbreviate: false,
   })
 }

@@ -70,6 +70,7 @@ export type PricingModel = {
   quota_type: number
   model_ratio: number
   completion_ratio: number
+  displayUnit?: 'second' | 'request'
   model_price?: number
   cache_ratio?: number | null
   create_cache_ratio?: number | null

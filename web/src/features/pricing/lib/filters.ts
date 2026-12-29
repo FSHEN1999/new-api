@@ -89,6 +89,8 @@ export function getModelQuotaType(
   listedModel: PricingModel
 ): Exclude<QuotaTypeOption, 'all'> | undefined {
   const model = withBasePricing(listedModel)
+  if (model.displayUnit === 'second') return QUOTA_TYPES.SECOND
+  if (model.displayUnit === 'request') return QUOTA_TYPES.REQUEST
   // Task-usage models retain their own category.
   if (hasTaskUsageSchema(model)) return QUOTA_TYPES.TASK
 

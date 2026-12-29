@@ -217,7 +217,8 @@ export function ModelPriceCell(props: {
     } else {
       metrics = [
         {
-          label: t('Per-request'),
+          label:
+            model.displayUnit === 'second' ? t('Per Second') : t('Per-request'),
           value: formatRequestPrice(
             model,
             options.showRechargePrice,
@@ -228,7 +229,7 @@ export function ModelPriceCell(props: {
           ),
         },
       ]
-      caption = `${currencyLabel} / ${t('request')}`
+      caption = `${currencyLabel} / ${model.displayUnit === 'second' ? t('second') : t('request')}`
     }
   }
   return (

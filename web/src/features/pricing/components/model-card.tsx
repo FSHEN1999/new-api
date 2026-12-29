@@ -262,7 +262,7 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
           )}
           <span className='text-muted-foreground text-xs font-normal'>
             {' '}
-            / {t('request')}
+            / {model.displayUnit === 'second' ? t('second') : t('request')}
           </span>
         </span>
       </div>

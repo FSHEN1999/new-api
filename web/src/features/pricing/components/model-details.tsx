@@ -67,6 +67,7 @@ import { usePricingData } from '../hooks/use-pricing-data'
 import type { ParsedTaskTier, ParsedTier } from '../lib/billing-expr'
 import { formatBillingCondition } from '../lib/billing-expression/condition-display'
 import { getTierCachePricingMode } from '../lib/cache-pricing'
+import { catalogModel } from '../lib/display-unit'
 import {
   formatTaskUsageUnitPrice,
   getDynamicPriceEntries,
@@ -850,7 +851,9 @@ function PriceSection(props: {
         <SectionTitle>{t('Base Price')}</SectionTitle>
         <div className='flex items-baseline justify-between'>
           <span className='text-muted-foreground text-sm'>
-            {t('Per request')}
+            {props.model.displayUnit === 'second'
+              ? t('Per Second')
+              : t('Per request')}
           </span>
           <span className='text-foreground font-mono text-sm font-semibold tabular-nums'>
             {formatFixedPrice(
@@ -1462,7 +1465,10 @@ function ProviderGroupPricingSection(
             : [
                 {
                   id: 'price',
-                  header: t('Price'),
+                  header:
+                    props.model.displayUnit === 'second'
+                      ? `${t('Price')  } / ${  t('second')}`
+                      : t('Price'),
                   className: `${thClass} text-right`,
                   cellClassName: 'py-2.5 text-right font-mono',
                   cell: renderFixedGroupPrice,
@@ -1657,7 +1663,8 @@ export function ModelDetails() {
 
   const model = useMemo(() => {
     if (!models || !modelId) return null
-    return models.find((m) => m.model_name === modelId) || null
+    const found = models.find((m) => m.model_name === modelId)
+    return found ? catalogModel(found) : null
   }, [models, modelId])
 
   const handleBack = () => {

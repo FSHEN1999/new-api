@@ -35,6 +35,7 @@ import {
 import { EXCLUDED_GROUPS, VIEW_MODES } from './constants'
 import { useFilters } from './hooks/use-filters'
 import { usePricingData } from './hooks/use-pricing-data'
+import { catalogModel } from './lib/display-unit'
 
 export function Pricing() {
   const { t } = useTranslation()
@@ -43,7 +44,7 @@ export function Pricing() {
   )
 
   const {
-    models,
+    models: rawModels,
     vendors,
     groupRatio,
     usableGroup,
@@ -54,6 +55,7 @@ export function Pricing() {
     priceRate,
     usdExchangeRate,
   } = usePricingData()
+  const models = useMemo(() => rawModels.map(catalogModel), [rawModels])
 
   const {
     searchInput,
