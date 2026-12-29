@@ -34,6 +34,8 @@ git push origin fshen
 
 ## 发布与回滚
 
-[Actions](https://github.com/FSHEN1999/new-api/actions) 对每次 fshen 推送执行检查、构建及独立容器启动测试，通过后发布 ghcr.io/fshen1999/new-api:sha-完整提交号。无需向 GitHub 提供服务器凭据。不要向 Fork 推送上游标签，以免触发官方发布工作流。
+[Actions](https://github.com/FSHEN1999/new-api/actions) 对每次 fshen 推送执行检查、构建及独立容器启动测试，通过后发布 ghcr.io/fshen1999/new-api-fshen:sha-完整提交号。无需向 GitHub 提供服务器凭据。不要向 Fork 推送上游标签，以免触发官方发布工作流。
+
+如果无法直接拉取镜像，可从对应 Actions 运行页下载 30 天内的 new-api-linux-amd64 归档。在部署机解压后执行 `sha256sum -c new-api.tar.gz.sha256 && docker load -i new-api.tar.gz`，使用载入的完整镜像标签，并避免强制拉取。
 
 部署与构建分开。若包私有，拉取端需要有读取该包的权限。先备份数据库、挂载目录和原有部署配置，记录旧镜像摘要。只更新应用服务的镜像并保留原环境和依赖。验证 /api/status、模型广场卡片、表格、筛选和详情，再移除旧版本的计费单位静态文件覆盖。保留其他 Nginx 定制。若数据库迁移不兼容，回滚前一并还原对应备份。向用户提供对应版本的源码链接并保留原项目许可和署名。
