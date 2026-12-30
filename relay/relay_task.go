@@ -447,14 +447,18 @@ func RelayTaskSubmit(c *gin.Context, info *relaycommon.RelayInfo) (*TaskSubmitRe
 	if resp.StatusCode/100 != 2 {
 		pinned, _ := common.GetContextKeyType[jsplugin.PinnedRoute](c, jsplugin.ContextKeyPinnedRoute)
 		if pinned.Route.Type == jsplugin.RouteTypeSubmit && pinned.Route.UpstreamError == jsplugin.RouteUpstreamErrorStructured {
-			return nil, &dto.TaskError{
+			failure := &dto.TaskError{
 				Code: "fail_to_fetch_task", StatusCode: resp.StatusCode,
 				Error:    fmt.Errorf("task submission returned HTTP %d", resp.StatusCode),
 				Upstream: structuredTaskUpstreamError(resp),
 			}
+			service.RememberChannelRejection(c, resp, failure)
+			return nil, failure
 		}
 		responseBody, _ := io.ReadAll(resp.Body)
-		return nil, service.TaskErrorWrapper(errors.New(string(responseBody)), "fail_to_fetch_task", resp.StatusCode, common.UpstreamAddresses(c)...)
+		failure := service.TaskErrorWrapper(errors.New(string(responseBody)), "fail_to_fetch_task", resp.StatusCode, common.UpstreamAddresses(c)...)
+		service.RememberChannelRejection(c, resp, failure)
+		return nil, failure
 	}
 
 	// 10. Parse only. The controller presents the response after the durable

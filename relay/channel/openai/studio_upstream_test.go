@@ -70,6 +70,9 @@ func TestStudioImageUpstreamDecides(t *testing.T) {
 			require.Equal(t, status, resp.StatusCode)
 			if status == 400 {
 				failure := service.RelayErrorHandler(c.Request.Context(), resp, false)
+				service.RememberChannelRejection(c, resp, failure)
+				service.WriteChannelOrigin(c, failure)
+				require.Equal(t, "channel", c.Writer.Header().Get("X-New-API-Error-Origin"))
 				require.Equal(t, status, failure.StatusCode)
 				require.Contains(t, failure.Error(), "mock channel dimensions rejected")
 			}
