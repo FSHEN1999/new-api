@@ -1,6 +1,7 @@
 package jsplugin
 
 import (
+	"fmt"
 	"net/http"
 	"strings"
 
@@ -24,6 +25,18 @@ func (a *TaskAdaptor) readVideoFields(c *gin.Context) error {
 	scalar := []string{"ratio", "aspect_ratio", "resolution", "resolution_name"}
 	switch {
 	case strings.HasPrefix(c.ContentType(), "multipart/form-data"):
+		input := map[string]any{}
+		for _, k := range []string{"model", "seconds", "duration", "ratio", "aspect_ratio", "resolution", "resolution_name"} {
+			if values, ok := c.Request.PostForm[k]; ok {
+				if len(values) != 1 {
+					return fmt.Errorf("duplicate video parameter: %s", k)
+				}
+				input[k] = values[0]
+			}
+		}
+		if err := validateStudioVideo(input); err != nil {
+			return err
+		}
 		// Gin already parsed the form. Leave file forwarding to the plugin.
 		for _, key := range scalar {
 			if value := c.Request.PostForm.Get(key); value != "" {
@@ -33,6 +46,9 @@ func (a *TaskAdaptor) readVideoFields(c *gin.Context) error {
 	case c.ContentType() == "application/json":
 		var input map[string]any
 		if err := common.UnmarshalBodyReusable(c, &input); err != nil {
+			return err
+		}
+		if err := validateStudioVideo(input); err != nil {
 			return err
 		}
 		for _, key := range scalar {
