@@ -309,9 +309,6 @@ func GetAndValidOpenAIImageRequest(c *gin.Context, relayMode int) (*dto.ImageReq
 	if _, err := imageRequest.ImageCount(false); err != nil {
 		return nil, err
 	}
-	if err := validateStudioImage(imageRequest.Model, imageRequest.Size, imageRequest.Quality); err != nil {
-		return nil, err
-	}
 	return imageRequest, nil
 }
 
@@ -381,9 +378,6 @@ func GetAndValidateTextRequest(c *gin.Context, relayMode int) (*dto.GeneralOpenA
 			return nil, errors.New("field prompt is required")
 		}
 	case relayconstant.RelayModeChatCompletions:
-		if err := validateStudioAudio(textRequest); err != nil {
-			return nil, err
-		}
 		// For FIM (Fill-in-the-middle) requests with prefix/suffix, messages is optional
 		// It will be filled by provider-specific adaptors if needed (e.g., SiliconFlow)。Or it is allowed by model vendor(s) (e.g., DeepSeek)
 		if len(textRequest.Messages) == 0 && textRequest.Prefix == nil && textRequest.Suffix == nil {
