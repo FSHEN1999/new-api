@@ -1,0 +1,30 @@
+--- a/nginx.conf
++++ b/nginx.conf
+@@ -40,6 +40,16 @@
+         alias /usr/share/nginx/site/docs/;
+         index index.html;
+     }
++    # Version the pricing assets previously cached by browsers for seven days.
++    location = /static/js/index.b8a8158928.av1.js {
++        alias /usr/share/nginx/site/docs/patched/static/js/index.b8a8158928.av1.js;
++        add_header Cache-Control "no-store";
++        types { } default_type "text/javascript; charset=utf-8";
++        gzip on;
++        gzip_types text/javascript;
++    }
++    location = /static/js/async/77952.580d9cd12d.av1.js { rewrite ^ /static/js/async/77952.580d9cd12d.js last; }
++    location = /static/js/async/8279.711f9b6d48.av1.js { rewrite ^ /static/js/async/8279.711f9b6d48.js last; }
+     # Pricing units rc53
+     location = /static/js/async/77952.580d9cd12d.js {
+         alias /usr/share/nginx/site/docs/patched/static/js/async/77952.580d9cd12d.js;
+@@ -208,6 +218,10 @@
+         proxy_set_header Connection "";
+     }
+     location / {
++        sub_filter '/static/js/index.b8a8158928.js' '/static/js/index.b8a8158928.av1.js';
++        proxy_set_header Accept-Encoding "";
++        gzip on;
++        gzip_types application/json text/javascript application/javascript text/css;
+         proxy_pass http://new-api:3000;
+         proxy_http_version 1.1;
+         proxy_set_header Host $host;

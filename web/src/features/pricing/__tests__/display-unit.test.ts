@@ -66,6 +66,24 @@ describe('catalog display units', () => {
     expect(input).not.toHaveProperty('displayUnit')
   })
 
+  it.each([
+    'doubao-seed-audio-1-5-261128',
+    'doubao-seed-audio-1-5-cankaosheng',
+  ])('applies the audio group rate once for %s', (name) => {
+    const model = catalogModel({
+      ...base,
+      model_name: name,
+      enable_groups: ['audio'],
+      group_ratio: { audio: 260 },
+      billing_mode: 'tiered_expr',
+      billing_expr: 'tier("base", ao * 26400)',
+      quota_type: 0,
+    })
+    expect(model.displayUnit).toBe('second')
+    expect(model.model_price).toBe(0.0264)
+    expect(formatRequestPrice(model, false, 1, 1, 'audio')).toContain('6.864')
+  })
+
   it('keeps unknown models and changed upstream formulas intact', () => {
     expect(catalogModel(base)).toBe(base)
     const other = {
