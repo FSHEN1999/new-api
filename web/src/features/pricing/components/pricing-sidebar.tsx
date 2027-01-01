@@ -37,7 +37,7 @@ import {
   getEndpointTypeLabels,
   getQuotaTypeLabels,
 } from '../constants'
-import { getModelQuotaType, parseTags } from '../lib/filters'
+import { filterByGroup, getModelQuotaType, parseTags } from '../lib/filters'
 import type { PricingModel, PricingVendor } from '../types'
 
 type FilterOption = {
@@ -155,7 +155,6 @@ export const PricingSidebar = memo(function PricingSidebar(
     const vendors = new Map<string, number>()
     const tags = new Map<string, number>()
     const endpoints = new Map<string, number>()
-    const quotas = { token: 0, request: 0, second: 0, task: 0 }
     for (const model of props.models) {
       if (model.vendor_name) {
         vendors.set(
@@ -171,11 +170,24 @@ export const PricingSidebar = memo(function PricingSidebar(
       for (const endpoint of new Set(model.supported_endpoint_types ?? [])) {
         endpoints.set(endpoint, (endpoints.get(endpoint) ?? 0) + 1)
       }
-      const quotaType = getModelQuotaType(model)
-      if (quotaType) quotas[quotaType]++
     }
-    return { vendors, tags, endpoints, quotas }
+    return { vendors, tags, endpoints }
   }, [props.models])
+  const quotas = useMemo(() => {
+    const models = filterByGroup(props.models, props.groupFilter)
+    const totals = {
+      all: models.length,
+      token: 0,
+      request: 0,
+      second: 0,
+      task: 0,
+    }
+    for (const model of models) {
+      const type = getModelQuotaType(model, props.groupFilter)
+      if (type) totals[type]++
+    }
+    return totals
+  }, [props.models, props.groupFilter])
   const quotaTypeLabels = getQuotaTypeLabels(t)
   const endpointTypeLabels = getEndpointTypeLabels(t)
 
@@ -211,31 +223,31 @@ export const PricingSidebar = memo(function PricingSidebar(
     {
       value: QUOTA_TYPES.ALL,
       label: quotaTypeLabels[QUOTA_TYPES.ALL],
-      count: props.models.length,
+      count: quotas.all,
     },
     {
       value: QUOTA_TYPES.TOKEN,
       label: quotaTypeLabels[QUOTA_TYPES.TOKEN],
-      count: counts.quotas.token,
+      count: quotas.token,
     },
     {
       value: QUOTA_TYPES.REQUEST,
       label: quotaTypeLabels[QUOTA_TYPES.REQUEST],
-      count: counts.quotas.request,
+      count: quotas.request,
     },
-    ...(counts.quotas.second
+    ...(quotas.second
       ? [
           {
             value: QUOTA_TYPES.SECOND,
             label: quotaTypeLabels[QUOTA_TYPES.SECOND],
-            count: counts.quotas.second,
+            count: quotas.second,
           },
         ]
       : []),
     {
       value: QUOTA_TYPES.TASK,
       label: quotaTypeLabels[QUOTA_TYPES.TASK],
-      count: counts.quotas.task,
+      count: quotas.task,
     },
   ]
 
