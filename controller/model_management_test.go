@@ -2164,3 +2164,52 @@ export const protocols = {openai_image:{decodeRequest(ctx){return {kind:"submit"
 		})
 	}
 }
+
+func TestCatalogVideoMetadataPrice(t *testing.T) {
+	db := modelManagementDB(t, "sqlite", "")
+	t.Cleanup(model.InvalidatePricingCache)
+	const name = "1311-seedance-2-5-480p"
+	const expr = `tier("starframe", u("seconds") * 0.50)`
+	source := taskPluginControllerModelSource("starframe", "1.0.0", name)
+	source = strings.Replace(source, "fetchMode:", `usageSchema:{seconds:{type:"number",unit:"second",description:{en:"Video generation unit price",zh:"视频生成单价"}}},fetchMode:`, 1)
+	_, err := jsplugin.DefaultRegistry.Register(source, jsplugin.Options{})
+	require.NoError(t, err)
+	t.Cleanup(func() { jsplugin.DefaultRegistry.Unregister("starframe") })
+	for group, kind := range map[string]int{"video": constant.ChannelTypeOpenAI, "other": constant.ChannelTypeTaskPlugin} {
+		channel := model.Channel{Name: group, Type: kind, Group: group, Models: name, Status: common.ChannelStatusEnabled}
+		require.NoError(t, db.Create(&channel).Error)
+		require.NoError(t, db.Create(&model.Ability{ChannelId: channel.Id, Group: group, Model: name, Enabled: true}).Error)
+	}
+	config.UpdateConfigFromMap(config.GlobalConfig.Get("billing_setting"), map[string]string{
+		"billing_mode": `{"1311-seedance-2-5-480p":"tiered_expr"}`,
+		"billing_expr": `{"1311-seedance-2-5-480p":"tier(\"starframe\", u(\"seconds\") * 0.50)"}`,
+	})
+	model.InvalidatePricingCache()
+	prices := model.GetPricing()
+	other := filterPricingByUsableGroups(prices, map[string]string{"other": ""})
+	require.Len(t, other, 1)
+	assert.True(t, other[0].PriceUnavailable)
+	assert.Empty(t, other[0].BillingExpr)
+	video := filterPricingByUsableGroups(prices, map[string]string{"video": ""})
+	require.Len(t, video, 1)
+	require.Len(t, video[0].BillingPluginVariants, 1)
+	quote := video[0].BillingPluginVariants[0]
+	assert.Equal(t, []string{"video"}, quote.EnableGroups)
+	assert.Equal(t, expr, quote.BillingExpr)
+	assert.Equal(t, "second", quote.BillingUsageSchema["seconds"].Unit)
+	priced, err := model.PricedTaskModels([]string{name}, []string{"video"}, 0)
+	require.NoError(t, err)
+	assert.False(t, priced[name], "a catalog quote must not enable a task route")
+
+	for _, settings := range []map[string]string{
+		{"plugin_billing_expr": `{"starframe::1311-seedance-2-5-480p":"u(\"seconds\") * 2"}`},
+		{"plugin_billing_expr": "{}", "billing_expr": `{"1311-seedance-2-5-480p":"u(\"clips\") * 2"}`},
+	} {
+		config.UpdateConfigFromMap(config.GlobalConfig.Get("billing_setting"), settings)
+		model.InvalidatePricingCache()
+		hidden := filterPricingByUsableGroups(model.GetPricing(), map[string]string{"video": ""})
+		require.Len(t, hidden, 1)
+		assert.True(t, hidden[0].PriceUnavailable)
+		assert.Empty(t, hidden[0].BillingExpr)
+	}
+}

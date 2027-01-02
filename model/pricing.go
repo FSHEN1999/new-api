@@ -8,6 +8,7 @@ import (
 
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/constant"
+	"github.com/QuantumNous/new-api/pkg/billingexpr"
 	"github.com/QuantumNous/new-api/pkg/jsplugin"
 	"github.com/QuantumNous/new-api/relaykit/dto"
 	"github.com/QuantumNous/new-api/setting/billing_setting"
@@ -303,7 +304,11 @@ func updatePricing() {
 	modelGroupsMap := make(map[string]*types.Set[string])
 	pluginGeneration := jsplugin.DefaultRegistry.Generation()
 	scopes := pricingScopes(pluginGeneration, enableAbilities)
+	openAIGroups := make(map[string][]string)
 	for _, ability := range enableAbilities {
+		if ability.ChannelType == constant.ChannelTypeOpenAI && !slices.Contains(openAIGroups[ability.Model], ability.Group) {
+			openAIGroups[ability.Model] = append(openAIGroups[ability.Model], ability.Group)
+		}
 		groups, ok := modelGroupsMap[ability.Model]
 		if !ok {
 			groups = types.NewSet[string]()
@@ -518,6 +523,22 @@ func updatePricing() {
 					expression = ""
 				}
 				groups := append([]string{}, scope.providers[provider.Meta.Key].groups...)
+				// Studio imports model-level video rates on OpenAI channels.
+				// Use the plugin's units only for the catalog. Never add a
+				// serving binding or publish an unbound provider override.
+				if len(groups) == 0 && len(providers) == 1 && price.Source == billing_setting.TaskSourceModel &&
+					price.Model == model && expression != "" && len(billingexpr.UsedUsageKeys(expression)) > 0 {
+					switch provider.Meta.Key {
+					case "starframe", "minimax-h3", "muse":
+						if len(provider.Meta.ChannelTypes) == 0 && !relaysModel {
+							groups = append(groups, openAIGroups[model]...)
+						}
+					case "xai":
+						if model == "grok-imagine-video" || model == "grok-imagine-video-1.5" {
+							groups = append(groups, openAIGroups[model]...)
+						}
+					}
+				}
 				pricing.BillingPluginVariants = append(pricing.BillingPluginVariants, PricingPluginVariant{
 					EnableGroups: groups,
 					PluginKey:    provider.Meta.Key, PluginName: provider.Meta.Name, Icon: provider.Meta.Icon,
